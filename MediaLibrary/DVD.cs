@@ -40,6 +40,11 @@ namespace MediaLibrarySystem
         {
             return $"{GetBasicInfo()} - Director: {Director}, Runtime: {RuntimeMinutes} minutes";
         }
+
+        public override string GetShortDescription()
+        {
+            return $"{Title} directed by {Director} ({Year})";
+        }
         public override string GetBasicInfo()
         {
             return $"{Title} directed by {Director} ({Year} minutes: {RuntimeMinutes} Category: {GetCategoryInfo()} )";

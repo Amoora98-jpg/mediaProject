@@ -40,5 +40,12 @@ namespace MediaLibrarySystem
         {
             return _mediaItems.FirstOrDefault(item => item.Title.Equals(title, StringComparison.OrdinalIgnoreCase));
         }
+        public void DisplaybasicInfo()
+        {
+            foreach (var item in _mediaItems)
+            {
+                Console.WriteLine(item.GetBasicInfo());
+            }
+        }
     }
 }

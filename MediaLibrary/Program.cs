@@ -7,7 +7,7 @@ Mylibrary library = new Mylibrary();
 library.AddMediaItem(new Book("The Great Gatsby", 1925, "F. Scott Fitzgerald", 218));
 library.AddMediaItem(new DVD("Inception", 2010, "Christopher Nolan", 148));
 // Display all items in the library
-library.DisplayAllItems();
+library.DisplaybasicInfo();
 
 Console.WriteLine("Thank you for using the Media Library System!");
 Console.ReadLine(); // Keep console open

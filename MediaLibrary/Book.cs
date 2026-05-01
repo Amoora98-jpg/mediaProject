@@ -40,6 +40,11 @@ namespace MediaLibrarySystem
         {
             return $"{GetBasicInfo()} - Author: {Author}, Pages: {PageCount}";
         }
+
+        public override string GetShortDescription()
+        {
+            return $"{Title} by {Author} ({Year})";
+        }
         public override string GetBasicInfo()
         {
             return $"{Title} by {Author} ({Year} pages: {PageCount} pages Category: {GetCategoryInfo()} )";

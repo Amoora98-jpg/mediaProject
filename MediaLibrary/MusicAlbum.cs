@@ -40,6 +40,11 @@ namespace MediaLibrarySystem
         {
             return $"{GetBasicInfo()} - Artist: {Artist}, Tracks: {TrackCount}";
         }
+
+        public override string GetShortDescription()
+        {
+            return $"{Title} by {Artist} ({Year})";
+        }
         public override string GetBasicInfo()
         {
             return $"{Title} by {Artist} ({Year} tracks: {TrackCount} Category: {GetCategoryInfo()} )";

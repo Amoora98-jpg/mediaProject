@@ -1,6 +1,6 @@
 namespace MediaLibrarySystem
 {
-    public abstract class MediaItem
+    public abstract class MediaItem : IDisplayable, ISearchable
     {
         private string _title = string.Empty;
         private int _year;
@@ -43,6 +43,8 @@ namespace MediaLibrarySystem
         public int Age => DateTime.Now.Year - Year;
 
         public abstract string GetDisplayInfo();
+        
+        public abstract string GetShortDescription();
 
         public virtual string GetBasicInfo()
         {
@@ -59,6 +61,20 @@ namespace MediaLibrarySystem
         public virtual string GetCategoryInfo()
         {
             return "General Media Item";
+        }
+
+        public virtual bool MatchesSearch(string searchTerm)
+        {
+            if (string.IsNullOrWhiteSpace(searchTerm))
+                return false;
+            
+            string term = searchTerm.ToLower();
+            return Title.ToLower().Contains(term) || GetSearchableTerms().Any(t => t.ToLower().Contains(term));
+        }
+
+        public virtual List<string> GetSearchableTerms()
+        {
+            return new List<string> { Title, Year.ToString(), GetCategoryInfo() };
         }
     }
 }
