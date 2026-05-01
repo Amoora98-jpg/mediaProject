@@ -42,17 +42,30 @@ namespace MediaLibrarySystem
         }
         public override string GetBasicInfo()
         {
-            return $"{Title} by {Artist} ({Year})";
+            return $"{Title} by {Artist} ({Year} tracks: {TrackCount} Category: {GetCategoryInfo()} )";
         }
         public override double GetEstimatedValue()
         {
-            // Music albums might have a different depreciation pattern
-            int age = DateTime.Now.Year - Year;
-            return Math.Max(3.0, 15.0 - (age * 1.5)); // Moderate depreciation for music albums
+            // Music albums: slower depreciation (2-4% annually)
+            // Original/vintage pressings can appreciate. Digital era albums depreciate slower
+            double baseValue = 12.0;
+            if (Age < 5)
+                return baseValue * Math.Pow(0.96, Age); // Minimal depreciation for recent albums
+            else if (Age < 30)
+                return baseValue * Math.Pow(0.98, Age); // Very gradual depreciation
+            else
+                return Math.Max(2.0, 8.0 * Math.Pow(1.01, Age - 30)); // Vintage pressings appreciate!
         }
+
         public override string GetCategoryInfo()
-        {   // Override to provide specific category information for music albums
-            return "Music Album";
+        {
+            // Enhanced category info with era-based classification
+            if (Age <= 5)
+                return $"Music Album - {Artist} (Modern)";
+            else if (Age <= 20)
+                return $"Music Album - {Artist} (Contemporary)";
+            else
+                return $"Music Album - {Artist} (Vintage/Collectible)";
         }
     }
 }

@@ -40,6 +40,7 @@ namespace MediaLibrarySystem
         }
 
         public Guid MediaId => _mediaId;
+        public int Age => DateTime.Now.Year - Year;
 
         public abstract string GetDisplayInfo();
 
@@ -47,12 +48,14 @@ namespace MediaLibrarySystem
         {
             return $"{Title} ({Year})";
         }
+
         public virtual double GetEstimatedValue()
         {
-            // Default implementation based on age
-            int age = DateTime.Now.Year - Year;
-            return Math.Max(5.0, 25.0 - (age * 2.0)); // Basic depreciation
+            // Default implementation: gradual depreciation with floor value
+            // Assumes 3-5% annual depreciation
+            return Math.Max(2.0, 20.0 * Math.Pow(0.95, Age));
         }
+
         public virtual string GetCategoryInfo()
         {
             return "General Media Item";

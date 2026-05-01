@@ -42,17 +42,30 @@ namespace MediaLibrarySystem
         }
         public override string GetBasicInfo()
         {
-            return $"{Title} directed by {Director} ({Year})";
+            return $"{Title} directed by {Director} ({Year} minutes: {RuntimeMinutes} Category: {GetCategoryInfo()} )";
         }
         public override double GetEstimatedValue()
         {
-            // DVDs might depreciate faster than other media items
-            int age = DateTime.Now.Year - Year;
-            return Math.Max(2.0, 20.0 - (age * 3.0)); // Faster depreciation for DVDs
+            // DVDs depreciate quickly (7-8% annually) due to physical media obsolescence
+            // Newer DVDs: steep depreciation. Older collectible DVDs: may stabilize in value
+            double baseValue = 15.0;
+            if (Age < 2)
+                return baseValue * Math.Pow(0.85, Age); // Fast depreciation for new DVDs
+            else if (Age < 10)
+                return baseValue * Math.Pow(0.92, Age); // Moderate depreciation
+            else
+                return Math.Max(1.0, 3.0 * Math.Pow(0.97, Age - 10)); // Vintage DVDs stabilize
         }
+
         public override string GetCategoryInfo()
-        {   // Override to provide specific category information for DVDs
-            return "DVD Movie";
+        {
+            // Enhanced category info with age-based classification
+            if (Age <= 2)
+                return "DVD Movie (Recent)";
+            else if (Age <= 10)
+                return "DVD Movie (Standard)";
+            else
+                return "DVD Movie (Vintage/Collectible)";
         }
     }
 }
