@@ -44,5 +44,15 @@ namespace MediaLibrarySystem
         {
             return $"{Title} by {Artist} ({Year})";
         }
+        public override double GetEstimatedValue()
+        {
+            // Music albums might have a different depreciation pattern
+            int age = DateTime.Now.Year - Year;
+            return Math.Max(3.0, 15.0 - (age * 1.5)); // Moderate depreciation for music albums
+        }
+        public override string GetCategoryInfo()
+        {   // Override to provide specific category information for music albums
+            return "Music Album";
+        }
     }
 }

@@ -44,5 +44,15 @@ namespace MediaLibrarySystem
         {
             return $"{Title} directed by {Director} ({Year})";
         }
+        public override double GetEstimatedValue()
+        {
+            // DVDs might depreciate faster than other media items
+            int age = DateTime.Now.Year - Year;
+            return Math.Max(2.0, 20.0 - (age * 3.0)); // Faster depreciation for DVDs
+        }
+        public override string GetCategoryInfo()
+        {   // Override to provide specific category information for DVDs
+            return "DVD Movie";
+        }
     }
 }
