@@ -36,5 +36,13 @@ namespace MediaLibrarySystem
             Author = author;
             PageCount = pageCount;
         }
+        public override string GetDisplayInfo()
+        {
+            return $"{GetBasicInfo()} - Author: {Author}, Pages: {PageCount}";
+        }
+        public override string GetBasicInfo()
+        {
+            return $"{Title} by {Author} ({Year})";
+        }
     }
 }
