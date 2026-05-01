@@ -1,9 +1,9 @@
 namespace MediaLibrarySystem
 {
-    public class Mlibrary
+    public class Mylibrary
     {
         private List<MediaItem> _mediaItems;
-        public Mlibrary()
+        public Mylibrary()
         {
             _mediaItems = new List<MediaItem>();
         }
